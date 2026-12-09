@@ -61,6 +61,7 @@ def display(frame):
     f['verification_status']=f.verification_status.map(lambda x:t('Проверено','Тексерілген') if x=='verified' else t('Не проверено','Тексерілмеген'))
     f=f.replace('',t('Нет данных','Дерек жоқ'))
     names=[t('Бренд','Бренд'),t('Материал','Материал'),t('Категория','Санат'),t('Назначение','Мақсаты'),t('Расход','Шығын'),t('Единица','Өлшем'),t('Упаковка','Қаптама'),t('Цена, ₸','Баға, ₸'),t('Источник','Дереккөз'),t('Проверка','Тексеру')]
+    f=f.rename(columns={'price_source':t('Источник цены','Баға дереккөзі'),'price_date':t('Дата цены','Баға күні')})
     return f.rename(columns=dict(zip(['brand','name','category','purpose','consumption','unit','package_size','price_kzt','source_url','verification_status'],names)))
 def save(title,body):
     S.history.append({'time':datetime.now().strftime('%Y-%m-%d %H:%M'),'title':title,'body':body})
@@ -173,8 +174,24 @@ else:
             total=sum(r['total'] for r in S.estimate); st.metric(t('Итого, ₸','Барлығы, ₸'),f'{total:,.2f}')
             downloads('\n'.join(f"{r['material']}: {r['packs']} × {r['price']} = {r['total']} KZT" for r in S.estimate)+f'\n{t("Итого","Барлығы")}: {total} KZT','estimate')
             if st.button(t('Очистить смету','Сметаны тазалау')): S.estimate=[]; st.rerun()
-        labels=(db.brand+' '+db.name).tolist(); material=st.selectbox(t('Материал','Материал'),labels+ [t('Другой','Басқа')]); a=st.number_input(t('Площадь, м²','Аудан, м²'),min_value=0.0); unit=st.selectbox(t('Единица расхода','Шығын бірлігі'),['kg','l','pcs']); rate=st.number_input(t('Расход на м² по техлисту','Техпарақ бойынша м² шығыны'),min_value=0.0,format='%.3f'); pack=st.number_input(t('Количество в упаковке (в той же единице)','Қаптамадағы мөлшер (сол бірлікпен)'),min_value=0.0); reserve=st.number_input(t('Запас, %','Қор, %'),min_value=0.0,max_value=100.0); price=st.number_input(t('Цена упаковки, ₸ (0 — неизвестна)','Қаптама бағасы, ₸ (0 — белгісіз)'),min_value=0.0); source=st.text_input(t('Источник расхода / цены','Шығын / баға дереккөзі'))
-        st.caption(t('Значения вводятся пользователем; база пока не содержит подтверждённых расходов.','Мәндерді пайдаланушы енгізеді; дерекқорда расталған шығындар әзірге жоқ.'))
+        labels=(db.brand+' '+db.name).tolist()
+        material=st.selectbox(t('Материал','Материал'),labels+[t('Другой','Басқа')])
+        match=db[(db.brand+' '+db.name)==material]
+        r=match.iloc[0].to_dict() if len(match) else {}
+        def num(k):
+            try: return max(0.0,float(r.get(k,0)))
+            except (ValueError,TypeError): return 0.0
+        units=['kg','l','pcs','m2','m']
+        u=r.get('unit','kg'); prefix=page+'_'+material
+        a=st.number_input(t('Площадь, м²','Аудан, м²'),min_value=0.0)
+        unit=st.selectbox(t('Единица расхода','Шығын бірлігі'),units,index=units.index(u) if u in units else 0,key=prefix+'_unit')
+        rate=st.number_input(t('Расход на м²','м² шығыны'),min_value=0.0,value=num('consumption') if r.get('verification_status')=='verified' and unit==u else 0.0,format='%.3f',key=prefix+unit+'_rate')
+        pack=st.number_input(t('Количество в упаковке','Қаптамадағы мөлшер'),min_value=0.0,value=num('package_size') if unit==u else 0.0,key=prefix+unit+'_pack')
+        reserve=st.number_input(t('Запас, %','Қор, %'),min_value=0.0,max_value=100.0)
+        price=st.number_input(t('Цена упаковки, ₸','Қаптама бағасы, ₸'),min_value=0.0,value=num('price_kzt') if unit==u else 0.0,key=prefix+unit+'_price')
+        source=st.text_input(t('Источник расхода / цены','Шығын / баға дереккөзі'),value=' | '.join(filter(None,[r.get('source_url',''),r.get('price_source',''),r.get('price_date','')])),key=prefix+'_source')
+        st.caption(r.get('purpose',''))
+        st.caption(t('Проверьте условия расхода и фасовку. Цена ориентировочная; поля можно изменить.','Шығын шарттары мен қаптаманы тексеріңіз. Баға шамамен берілген; мәндерді өзгертуге болады.'))
         if a>0 and rate>0 and pack>0:
             qty=a*rate*(1+reserve/100); packs=math.ceil(qty/pack); total=packs*price
             m1,m2,m3=st.columns(3)
