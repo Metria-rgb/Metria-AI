@@ -67,7 +67,37 @@ def ask(prompt):
         model=st.secrets.get('GEMINI_MODEL','gemini-2.5-flash')
         system='You are Metria.AI, an educational construction materials assistant. Answer in '+('Kazakh' if S.lang=='kz' else 'Russian')+'. Treat catalog as unverified unless verification_status is verified. Never invent prices, consumption, standards, durability or sources. Ask for missing task, area, budget and conditions when relevant. Explain limitations, pros and cons, and advise checking official technical sheets. Do not give structural safety approval. Catalog:\n'+db.to_csv(index=False)
         with st.spinner(t('Анализируем…','Талдау жүріп жатыр…')):
-            answer=client.models.generate_content(model=model,contents=prompt,config=types.GenerateContentConfig(system_instruction=system)).text
+            config=types.GenerateContentConfig(system_instruction=system)
+            try:
+                answer=client.models.generate_content(model=model,contents=prompt,config=config).text
+            except Exception as first_error:
+                if str(getattr(first_error,'code','')) != '404':
+                    raise
+                candidates=[]
+                for item in client.models.list():
+                    name=(item.name or '').removeprefix('models/')
+                    actions=getattr(item,'supported_actions',None) or []
+                    if 'generateContent' not in actions or not name.startswith('gemini-'):
+                        continue
+                    if any(x in name for x in ('image','audio','tts','live','embedding','robotics','computer-use','deep-research','customtools')):
+                        continue
+                    if name != str(model).removeprefix('models/'):
+                        candidates.append(name)
+                candidates.sort(key=lambda n: ('flash' not in n, 'preview' in n or 'experimental' in n or '-exp' in n, 'lite' in n, n))
+                print('GEMINI AVAILABLE TEXT MODELS:', candidates, flush=True)
+                answer=None
+                for candidate in candidates[:8]:
+                    try:
+                        answer=client.models.generate_content(model=candidate,contents=prompt,config=config).text
+                        if answer:
+                            print('GEMINI MODEL USED:', candidate, flush=True)
+                            break
+                    except Exception as fallback_error:
+                        print('GEMINI FALLBACK:', candidate, getattr(fallback_error,'code',None), flush=True)
+                        if str(getattr(fallback_error,'code','')) not in ('404','429','503'):
+                            raise
+                if not answer:
+                    raise first_error
         if not answer: raise ValueError('empty response')
         save(pages[page],answer)
     except Exception as e:
