@@ -1,0 +1,35 @@
+﻿brand,name,category,purpose,consumption,unit,package_size,price_kzt,source_url,verification_status,price_source,price_date
+Knauf,Rotband,Штукатурка,Выравнивание стен; слой 10 мм,8.5,kg,30,3400,https://knauf.com/ru-KZ/p/produkt/knauf-rotband-10001_0268,verified,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,Fugen,Шпаклёвка,Заделка стыков ГКЛ,0.25,kg,25,4300,https://knauf.com/ru-KZ/p/produkt/knauf-fugen-20804_0268,verified,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,ГСП-А,Гипсокартон,"Внутренняя отделка; лист 2500×1200 мм; толщина 12,5 мм",,pcs,1,5200,,pending,https://stroymaterial-almaty.kz/,2026-12-10
+Ceresit,CM 11,Плиточный клей,Укладка плитки,,,,,,pending,,
+Ceresit,CT 17,Грунтовка,Подготовка основания,,,,,,pending,,
+Ceresit,CR 65,Гидроизоляция,Защита минеральных оснований,,,,,,pending,,
+Sika,Sikaflex-11 FC+,Герметик,Герметизация и склеивание,,,,,,pending,,
+Sika,SikaTop Seal-107,Гидроизоляция,Защита минеральных оснований; расход зависит от толщины,,kg,25,,https://kaz.sika.com/ru/stroitelstvo/gidroizoljacija/sikatop-seal-107.html,verified,,
+Knauf,Rotband Pasta Profi,Шпаклёвка,"Финишная отделка; слой 0,3 мм",0.48,kg,5,10500,https://knauf.com/ru-KZ/p/produkt/knauf-rotband-pasta-profi-20929_0268,verified,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,Бетоконтакт,Грунтовка,Подготовка основания; условия по каталогу,0.35,kg,5,16500,https://knauf.com/api/download-center/v1/assets/8034d4a4-9a32-4430-b69d-9c4bf094bc5b?country=kz&download=true&locale=kk-KZ#page=5,verified,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,Тифенгрунд,Грунтовка,Подготовка основания; условия по каталогу,0.1,kg,,,https://knauf.com/api/download-center/v1/assets/8034d4a4-9a32-4430-b69d-9c4bf094bc5b?country=kz&download=true&locale=kk-KZ#page=5,verified,,
+Knauf,Грундирмиттель,Грунтовка,Подготовка основания; условия по каталогу,0.1,kg,,,https://knauf.com/api/download-center/v1/assets/8034d4a4-9a32-4430-b69d-9c4bf094bc5b?country=kz&download=true&locale=kk-KZ#page=5,verified,,
+Ceresit,CM 9,Плиточный клей,Керамическая плитка,,kg,25,,https://kz.ceresit.com/tovary-onlajn/plitochnye-klei-i-germetiki.html,verified,,
+Ceresit,CM 11 Plus,Плиточный клей,"Плитка до 25 см, зуб шпателя 8 мм; пример по техлисту RU, сверить местную версию",3.6,kg,25,,https://dm.henkel-dam.com/is/content/henkel/tds-ru-ceresit-cm11pdf#page=2,verified,,
+Ceresit,CM 12,Плиточный клей,Крупноформатная напольная плитка,,kg,25,,https://kz.ceresit.com/tovary-onlajn/plitochnye-klei-i-germetiki.html,verified,,
+Ceresit,CM 14,Плиточный клей,Эластичный плиточный клей,,kg,,,https://kz.ceresit.com/produkty/plitocnaja-oblicovka/klei-dlja-plitki.html,verified,,
+Ceresit,CM 16,Плиточный клей,Минеральная плитка,,kg,25,,https://kz.ceresit.com/tovary-onlajn/plitochnye-klei-i-germetiki.html,verified,,
+Ceresit,CM 115,Плиточный клей,Мрамор и стеклянная мозаика,,kg,25,,https://kz.ceresit.com/tovary-onlajn/plitochnye-klei-i-germetiki.html,verified,,
+Ceresit,CS 25,Герметик,Силиконовый герметик,,l,0.28,,https://kz.ceresit.com/tovary-onlajn/plitochnye-klei-i-germetiki.html,verified,,
+Sika,Monoseal-107,Гидроизоляция,Гидроизоляция цементных оснований,,kg,25,,https://kaz.sika.com/ru/stroitelstvo/gidroizoljacija/sika-monoseal-107.html,verified,,
+Sika,SealTape S,Гидроизоляция,Герметизация швов,,m,10,,https://kaz.sika.com/ru/stroitelstvo/gidroizoljacija/sika-sealtape-s.html,verified,,
+Sika,SikaTop-109 Elasto,Гидроизоляция,Эластичная гидроизоляция,,kg,28,,https://kaz.sika.com/ru/stroitelstvo/remont-i-zashita-betonnyh-konstrukcij/sikatop-109-elasto.html,verified,,
+Sika,SikaCeram Pro,Плиточный клей,Мозаика и мелкая плитка; расход 2–3 кг/м²,,kg,,,https://kaz.sika.com/dam/dms/kz01/y/PDS-SikaCeram-Pro-KZ.pdf#page=2,verified,,
+Knauf,Сатенгипс,Шпаклёвка,Финишная отделка,,,,,,pending,,
+Knauf,ГСП-H2,Гипсокартон,"Влагостойкая облицовка; лист 2500×1200 мм; толщина 9,5 мм",,pcs,1,3900,,pending,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,Флэхендихт,Гидроизоляция,Влагозащита,,kg,5,15000,,pending,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,Унифлот,Шпаклёвка,Заделка стыков,,,,,,pending,,
+Knauf,АкустиKNAUF,Звукоизоляция,Звукоизоляция; толщина 50 мм,,m2,12,15200,,pending,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,ТеплоKNAUF,Теплоизоляция,Теплоизоляция; толщина 50 мм,,m2,12,15500,,pending,https://stroymaterial-almaty.kz/,2026-12-10
+Ceresit,CE 40,Затирка,Заполнение швов плитки,,,,,,pending,,
+Ceresit,CL 51,Гидроизоляция,Влагозащита,,,,,,pending,,
+Ceresit,CT 16,Грунтовка,Подготовка основания,,,,,,pending,,
+Ceresit,CM 17,Плиточный клей,Укладка плитки,,,,,,pending,,
+Ceresit,CN 69,Наливной пол,Выравнивание пола,,,,,,pending,,
