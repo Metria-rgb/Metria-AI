@@ -38,11 +38,11 @@ with st.sidebar:
     chosen=st.radio('RU / KZ',['ru','kz'],format_func=lambda x:'Русский' if x=='ru' else 'Қазақша',index=0 if S.lang=='ru' else 1,horizontal=True)
     if chosen!=S.lang:
         S.lang=chosen; st.rerun()
-    for p,label in pages.items(): st.button(icons[p]+' '+label,key='nav_'+p,on_click=go,args=(p,),type='primary' if p==page else 'secondary',use_container_width=True)
+    for p,label in pages.items(): st.button(icons[p]+' '+label,key='nav_'+p,on_click=go,args=(p,),type='primary' if p==page else 'secondary',width='stretch')
     st.caption('ARCH X • АЖиОЗ 25-2')
 
 @st.cache_data
-def load(): return pd.read_csv(ROOT/'materials.csv',encoding='utf-8-sig').fillna('')
+def load(): return pd.read_csv(ROOT/'materials.csv',encoding='utf-8-sig',dtype=str,keep_default_na=False)
 try: db=load()
 except Exception: db=pd.DataFrame(columns=['brand','name','category','purpose','consumption','unit','package_size','price_kzt','source_url','verification_status']); st.warning(t('База недоступна','Дерекқор қолжетімсіз'))
 catmap={'Штукатурка':'Сылақ','Шпаклёвка':'Тығыздағыш қоспа','Гипсокартон':'Гипсокартон','Плиточный клей':'Тақташа желімі','Грунтовка':'Астар','Гидроизоляция':'Гидрооқшаулау','Герметик':'Герметик'}
@@ -70,8 +70,11 @@ def ask(prompt):
             answer=client.models.generate_content(model=model,contents=prompt,config=types.GenerateContentConfig(system_instruction=system)).text
         if not answer: raise ValueError('empty response')
         save(pages[page],answer)
-    except Exception:
-        st.error(t('Не удалось получить ответ Gemini. Проверьте ключ, модель и лимиты API.','Gemini жауабы алынбады. Кілтті, модельді және API лимиттерін тексеріңіз.'))
+    except Exception as e:
+        code = getattr(e, 'code', None)
+        status = getattr(e, 'status', None)
+        print('GEMINI ERROR:', type(e).__name__, code, status, flush=True)
+        st.error(t('Ошибка Gemini. Подробности в Logs.', 'Gemini қатесі. Толығырақ Logs бөлімінде.'))
 
 def downloads(body,key):
     st.download_button('TXT',body,file_name='metria_report.txt',key='txt_'+key)
@@ -98,13 +101,13 @@ if page=='home':
     st.subheader(t('Быстрый доступ','Жылдам қол жеткізу'))
     cols=st.columns(3)
     for i,p in enumerate(list(pages)[1:]):
-        with cols[i%3]: st.button(icons[p]+' '+pages[p],key='quick_'+p,on_click=go,args=(p,),use_container_width=True)
+        with cols[i%3]: st.button(icons[p]+' '+pages[p],key='quick_'+p,on_click=go,args=(p,),width='stretch')
 else:
     st.title(icons[page]+' '+pages[page])
     st.caption(t('Предварительные оценки. Проверяйте технические листы перед покупкой.','Алдын ала бағалау. Сатып аларда техникалық парақтарды тексеріңіз.'))
     if page=='library':
         q=st.text_input(t('Поиск','Іздеу')); f=db[db.astype(str).apply(lambda r:q.casefold() in ' '.join(r).casefold(),axis=1)] if q else db
-        st.dataframe(display(f),hide_index=True,use_container_width=True)
+        st.dataframe(display(f),hide_index=True,width='stretch')
     elif page=='selection':
         with st.form('select'):
             task=st.text_area(t('Задача','Міндет')); area=st.number_input(t('Площадь, м²','Аудан, м²'),min_value=0.0); budget=st.number_input(t('Бюджет, ₸ (0 — неизвестен)','Бюджет, ₸ (0 — белгісіз)'),min_value=0.0); conditions=st.text_input(t('Условия эксплуатации','Пайдалану шарттары'))
