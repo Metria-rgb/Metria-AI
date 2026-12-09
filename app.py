@@ -25,6 +25,23 @@ if 'estimate' not in S: S.estimate=[]
 if 'epoch' not in S: S.epoch=0
 if 'results' not in S: S.results={}
 if 'chat' not in S: S.chat=[]
+storage_slot=st.empty()
+storage=components.declare_component('metria_storage_v3',path=str(ROOT/'storage_component'))
+if not S.get('storage_ready',False):
+    with storage_slot:
+        restored=storage(ready=False,state={},key='metria_storage',default=None)
+    if restored is None:
+        st.caption('Загрузка / Жүктелуде…')
+        st.stop()
+    if restored.get('error'):
+        S.storage_failed=True
+    else:
+        data=restored.get('state',{})
+        for k in ('history','estimate','chat','results','lang','project_budget'):
+            if k in data and isinstance(data[k],type(S.get(k,0.0))): S[k]=data[k]
+    S.storage_ready=True
+    st.rerun()
+if S.get('storage_failed'): st.warning('Локальное сохранение недоступно / Жергілікті сақтау қолжетімсіз')
 def t(ru,kz): return kz if S.lang=='kz' else ru
 pages={'home':t('Главная','Басты бет'),'selection':t('Подбор материалов','Материалдарды таңдау'),'compare':t('Сравнение материалов','Материалдарды салыстыру'),'calculator':t('Калькуляторы','Калькуляторлар'),'estimate':t('Составление сметы','Смета жасау'),'library':t('Библиотека материалов','Материалдар кітапханасы'),'assistant':t('ИИ-консультант','ЖИ-кеңесші'),'history':t('История','Тарих')}
 icons=dict(zip(pages,['◈','🧱','⚖️','📐','📋','📦','✦','📁']))
@@ -38,6 +55,21 @@ st.markdown('''<style>.block-container{max-width:1400px;padding-top:2rem}.stApp{
 @media(prefers-reduced-motion:reduce){.metria-logo.animated{animation:none}}
 .module-head{padding:26px 30px;background:linear-gradient(120deg,#30271f,#1a1d20 65%);border:1px solid #514032;border-radius:18px;margin-bottom:20px}.module-head h1{font-size:clamp(24px,4vw,40px);margin:8px 0}.module-code{color:#f79432;font-size:12px;letter-spacing:3px}.module-head p{color:#b9bdc1;margin:0}.st-key-result_panel,[data-testid="stForm"]{border:1px solid #45403a!important;border-radius:16px!important;background:#191c1f;padding:20px!important}[data-testid="stMetric"]{background:#202428;border:1px solid #3b4044;border-radius:14px;padding:16px;border-top:3px solid #f79432}[data-testid="stMetricValue"]{color:#ffb866}[data-testid="stChatMessage"]{border:1px solid #34383c;border-radius:14px;background:#1b1e21;margin:8px 0}[data-testid="stExpander"]{border:1px solid #3b4044;border-radius:12px}.stDownloadButton button{border-radius:10px}.stButton button[kind="primary"]{background:linear-gradient(110deg,#e77d22,#ffab49);color:#151515;font-weight:700}.stTextInput input,.stTextArea textarea{border-radius:10px}.material-card{background:#202428;border:1px solid #3b4044;border-top:3px solid #f79432;border-radius:14px;padding:16px;min-height:150px;margin-bottom:12px}.material-card h3{margin:6px 0;font-size:20px}.material-card small{color:#f79432}.material-card p{color:#b9bdc1;margin:5px 0}.material-card .status{font-size:12px;color:#b9bdc1}
 </style>''',unsafe_allow_html=True)
+if page!='home':
+    st.markdown("""<style>
+    .module-head{position:relative;overflow:hidden;box-shadow:0 12px 35px #0004;background:repeating-linear-gradient(135deg,transparent 0 24px,#f7943208 24px 25px),linear-gradient(110deg,#3b291d,#191c20 72%);border-left:5px solid #f79432}
+    [data-testid="stMetric"]{background:linear-gradient(145deg,#282d31,#1a1d20);border:1px solid #45413c;border-top:3px solid #f79432;padding:18px;border-radius:14px;min-width:0}
+    [data-testid="stMetricValue"]{color:#ffad59;font-weight:700}
+    [data-testid="stVerticalBlockBorderWrapper"]{border-radius:16px;background:#1c2023;transition:box-shadow .2s}
+    [data-testid="stVerticalBlockBorderWrapper"]:hover{box-shadow:0 4px 22px #f7943214}
+    [data-testid="stChatMessage"]{background:#20252a;border:1px solid #393e42;border-radius:16px;padding:16px}
+    [data-testid="stExpander"]{background:#1b1f23;border-radius:12px}
+    [data-testid="stForm"]{padding:24px;background:#1c2023;border-radius:16px;border:1px solid #514032}
+    .st-key-result_panel{border-left:3px solid #f79432;padding:20px;background:#1b2024;border-radius:12px}
+    @keyframes metriaEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:no-preference){.module-head,.st-key-result_panel{animation:metriaEnter .35s ease-out}}
+    @media(max-width:600px){.module-head{padding:18px}.st-key-result_panel{padding:10px}[data-testid="stMetric"]{padding:10px}}
+    </style>""",unsafe_allow_html=True)
 with st.sidebar:
     logo=io.BytesIO(); icon.save(logo,format='PNG')
     st.markdown(f'<img class="metria-logo {"animated" if page=="home" else ""}" src="data:image/png;base64,{base64.b64encode(logo.getvalue()).decode()}" alt="Metria"/>',unsafe_allow_html=True)
@@ -80,7 +112,7 @@ def ask(prompt):
         if not key: raise ValueError('missing key')
         client=genai.Client(api_key=key)
         model=st.secrets.get('GEMINI_MODEL','gemini-2.5-flash')
-        system='You are Metria.AI, an educational construction materials assistant. Answer in '+('Kazakh' if S.lang=='kz' else 'Russian')+'. Treat catalog as unverified unless verification_status is verified. Never invent prices, consumption, standards, durability or sources. Ask for missing task, area, budget and conditions when relevant. Explain limitations, pros and cons, and advise checking official technical sheets. Do not give structural safety approval. Catalog:\n'+db.to_csv(index=False)
+        system='You are Metria.AI, an educational construction materials assistant. Answer in '+('Kazakh' if S.lang=='kz' else 'Russian')+'. Treat catalog as unverified unless verification_status is verified. Never invent prices, consumption, standards, durability or sources. Ask for missing task, area, budget and conditions when relevant. Explain limitations, pros and cons, and advise checking official technical sheets. Do not give structural safety approval. Avoid unnecessary greetings and categorical technical claims; distinguish moisture resistance from waterproofing. Use localized units and status labels. Catalog:\n'+db.to_csv(index=False)
         with st.spinner(t('Анализируем…','Талдау жүріп жатыр…')):
             config=types.GenerateContentConfig(system_instruction=system)
             try:
@@ -114,6 +146,7 @@ def ask(prompt):
                 if not answer:
                     raise first_error
         if not answer: raise ValueError('empty response')
+        answer=answer.replace('KZT','₸').replace('verified',t('проверено','тексерілген'))
         save(pages[page],answer)
     except Exception as e:
         code = getattr(e, 'code', None)
@@ -164,6 +197,7 @@ else:
                         st.caption(category)
                         st.subheader(str(record.get('brand',''))+' '+str(record.get('name','')))
                         st.write(purpose)
+                        st.caption(t('Расход / упаковка','Шығын / қаптама')+': '+str(record.get('consumption') or '—')+' / '+str(record.get('package_size') or '—')+' '+str(record.get('unit') or ''))
                         st.caption(t('Проверено','Тексерілген') if record.get('verification_status')=='verified' else t('Не проверено','Тексерілмеген'))
                         st.write(t('Цена, ₸: ','Баға, ₸: ')+str(record.get('price_kzt') or t('Нет данных','Дерек жоқ')))
                         url=str(record.get('source_url',''))
@@ -186,12 +220,7 @@ else:
             st.dataframe(display(db[(db.brand+' '+db.name).isin(selected)]),hide_index=True,width='stretch')
         conditions=st.text_input(t('Задача и условия','Міндет және шарттар'))
         if st.button(t('Сравнить с ИИ','ЖИ арқылы салыстыру'),disabled=len(selected)<2): ask('Compare '+', '.join(selected)+'; task and conditions: '+conditions)
-    elif page in ('calculator','estimate'):
-        if page=='estimate' and S.estimate:
-            st.dataframe(pd.DataFrame(S.estimate).rename(columns={'material':t('Материал','Материал'),'packs':t('Упаковки','Қаптама'),'price':t('Цена, ₸','Баға, ₸'),'total':t('Сумма, ₸','Сома, ₸')}),hide_index=True)
-            total=sum(r['total'] for r in S.estimate); st.metric(t('Итого, ₸','Барлығы, ₸'),f'{total:,.2f}')
-            downloads('\n'.join(f"{r['material']}: {r['packs']} × {r['price']} = {r['total']} KZT" for r in S.estimate)+f'\n{t("Итого","Барлығы")}: {total} KZT','estimate')
-            if st.button(t('Очистить смету','Сметаны тазалау')): S.estimate=[]; st.rerun()
+    elif page=='calculator':
         labels=(db.brand+' '+db.name).tolist()
         material=st.selectbox(t('Материал','Материал'),labels+[t('Другой','Басқа')])
         match=db[(db.brand+' '+db.name)==material]
@@ -221,6 +250,44 @@ else:
             if st.button(t('Сохранить расчёт','Есепті сақтау')): save(pages[page],body)
             if st.button(t('Добавить в смету','Сметаға қосу'),disabled=price<=0): S.estimate.append(dict(material=material,packs=packs,price=price,total=total)); st.success(t('Добавлено','Қосылды')); st.rerun()
             if page=='calculator': downloads(body,'calc')
+    elif page=='estimate':
+        st.subheader(t('Бюджет проекта','Жоба бюджеті'))
+        budget=st.number_input(t('Плановый бюджет, ₸','Жоспарлы бюджет, ₸'),min_value=0.0,value=float(S.get('project_budget',0.0)),key='budget_editor')
+        S.project_budget=budget
+        total=sum(r['packs']*r['price'] for r in S.estimate)
+        c1,c2,c3=st.columns(3)
+        c1.metric(t('Общая стоимость','Жалпы құны'),f'{total:,.0f} ₸')
+        c2.metric(t('Позиций','Позициялар'),len(S.estimate))
+        c3.metric(t('Остаток бюджета','Бюджет қалдығы'),f'{budget-total:,.0f} ₸' if budget else '—')
+        if budget: st.progress(min(total/budget,1.0))
+        if budget and total>budget: st.warning(t('Бюджет превышен','Бюджеттен асып кетті'))
+        if S.estimate:
+            st.subheader(t('Ведомость материалов','Материалдар тізімі'))
+            for i,r in enumerate(S.estimate):
+                with st.container(border=True):
+                    st.markdown('**'+r['material']+'**')
+                    x,y,z=st.columns(3)
+                    r['packs']=x.number_input(t('Упаковки','Қаптама'),min_value=1,value=int(r['packs']),key=f'est_p_{i}')
+                    r['price']=y.number_input(t('Цена, ₸','Баға, ₸'),min_value=0.0,value=float(r['price']),key=f'est_c_{i}')
+                    r['total']=r['packs']*r['price']
+                    z.metric(t('Сумма','Сома'),f"{r['total']:,.0f} ₸")
+                    if st.button(t('Удалить позицию','Позицияны жою'),key=f'est_del_{i}'):
+                        S.estimate.pop(i)
+                        for k in list(S.keys()):
+                            if k.startswith(('est_p_','est_c_')): del S[k]
+                        st.rerun()
+            totals=pd.DataFrame(S.estimate).groupby('material')['total'].sum()
+            st.subheader(t('Распределение расходов','Шығындар бөлінісі'))
+            st.bar_chart(totals,color='#F79432')
+            total=sum(r['total'] for r in S.estimate)
+            downloads('\n'.join(f"{r['material']}: {r['packs']} × {r['price']} = {r['total']} ₸" for r in S.estimate)+f'\n{t("Итого","Барлығы")}: {total} ₸','estimate')
+            if st.button(t('Очистить смету','Сметаны тазалау')):
+                S.estimate=[]
+                for k in list(S.keys()):
+                    if k.startswith(('est_p_','est_c_')): del S[k]
+                st.rerun()
+        else: st.info(t('Добавьте материалы из калькулятора.','Калькулятордан материалдарды қосыңыз.'))
+        st.button(t('＋ Добавить материал','＋ Материал қосу'),on_click=go,args=('calculator',),type='primary')
     elif page=='assistant':
         for message in S.chat:
             with st.chat_message(message['role']): st.markdown(message['text'])
@@ -236,8 +303,11 @@ else:
                     answer=S.history[-1]['body']; S.chat.append({'role':'assistant','text':answer}); st.markdown(answer)
         if page in S.results: downloads(S.results[page],page)
     elif page=='history':
-        st.caption(t('История хранится в текущей сессии.','Тарих ағымдағы сессияда сақталады.'))
+        st.caption(t('История хранится в этом браузере.','Тарих осы браузерде сақталады.'))
+        search=st.text_input(t('Поиск по истории','Тарихтан іздеу'))
+        st.metric(t('Сохранённые запросы','Сақталған сұраулар'),len(S.history))
         for i,r in reversed(list(enumerate(S.history))):
+            if search.casefold() not in (r['title']+' '+r['body']).casefold(): continue
             with st.expander(r['time']+' • '+r['title']): st.markdown(r['body']); downloads(r['body'],str(i))
         if st.button(t('Очистить историю','Тарихты тазалау')): S.history=[]; S.results={}; S.chat=[]; st.rerun()
     if page in ('selection','compare') and page in S.results:
@@ -246,3 +316,6 @@ else:
             st.markdown(S.results[page]); downloads(S.results[page],page)
     st.button(t('← На главную','← Басты бетке'),on_click=go,args=('home',))
 st.markdown('<div class="footer">METRIA.AI © 2026 • ARCH X • АЖиОЗ 25-2</div>',unsafe_allow_html=True)
+
+with storage_slot:
+    storage(ready=True,state={k:S.get(k,0.0) for k in ('history','estimate','chat','results','lang','project_budget')},key='metria_storage',default=None)
