@@ -1,0 +1,5 @@
+<!doctype html><html><body><script>
+const key='metria.state.v3'; let last='';
+function send(type,extra={}){parent.postMessage({isStreamlitMessage:true,type,...extra},'*')}
+window.addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='streamlit:render')return;let a=e.data.args||{},out;try{if(a.ready)localStorage.setItem(key,JSON.stringify(a.state));out={state:JSON.parse(localStorage.getItem(key)||'{}'),error:false};}catch(e){out={state:{},error:true}}let s=JSON.stringify(out);if(s!==last){last=s;send('streamlit:setComponentValue',{value:out,dataType:'json'})}send('streamlit:setFrameHeight',{height:0})});send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:0});
+</script></body></html>
