@@ -177,6 +177,33 @@ if page=='home':
 else:
     descriptions={'selection':t('Опишите задачу — получите рекомендации из каталога.','Міндетті сипаттап, каталогтан ұсыныстар алыңыз.'),'compare':t('Сопоставьте материалы по назначению и условиям.','Материалдарды мақсаты мен шарттары бойынша салыстырыңыз.'),'calculator':t('Площадь × расход × запас.','Аудан × шығын × қор.'),'estimate':t('Соберите позиции и рассчитайте общий бюджет.','Материалдар тізімін жасап, жалпы бюджетті есептеңіз.'),'library':t('Каталог строительных материалов.','Құрылыс материалдарының каталогы.'),'assistant':t('Задайте вопрос о строительных материалах.','Құрылыс материалдары туралы сұрақ қойыңыз.'),'history':t('Ваши сохранённые результаты.','Сақталған нәтижелеріңіз.')}
     st.markdown(f'<div class="module-head"><div class="module-code">METRIA / 0{list(pages).index(page)} / {page.upper()}</div><h1>{icons[page]} {pages[page]}</h1><p>{descriptions[page]}</p></div>',unsafe_allow_html=True)
+    # Industrial X: decorative SVGs are local, no external assets required.
+    motifs={
+        'selection':'<path d="M30 100 100 60 170 100 100 140Z M30 100v42l70 40 70-40v-42 M100 140v42 M65 80l70 40 M65 120l70-40"/>',
+        'compare':'<path d="M25 145V65l55-30 55 30v80l-55 30Z M80 35v140 M25 65l55 30 55-30 M155 145V85l45-25 45 25v60l-45 25Z M200 60v110 M155 85l45 25 45-25"/>',
+        'calculator':'<path d="M40 165V35l170 130Z M72 140V88l68 52Z M40 55h15 M40 75h15 M40 95h15 M40 115h15 M40 135h15 M65 165v-12 M90 165v-12 M115 165v-12 M140 165v-12 M165 165v-12"/>',
+        'estimate':'<path d="M35 165h200 M50 150V95h35v55 M105 150V65h35v85 M160 150V35h35v115 M45 75l65-35 65-20"/><circle cx="210" cy="45" r="24"/>',
+        'library':'<path d="M25 70 125 20 225 70 125 120Z M25 95l100 50 100-50 M25 120l100 50 100-50 M25 145l100 50 100-50 M75 45l100 50 M125 20v100"/>',
+        'assistant':'<circle cx="130" cy="105" r="70"/><circle cx="130" cy="105" r="49"/><ellipse cx="130" cy="105" rx="100" ry="30" transform="rotate(-35 130 105)"/><path d="M130 65v80 M90 105h80 M105 80l50 50 M155 80l-50 50"/>',
+        'history':'<path d="M40 45h175v135H40Z M30 25h195v30H30Z M90 85h75 M80 115h95 M80 140h95"/><circle cx="205" cy="150" r="30"/><path d="M205 132v18l12 8"/>'}
+    st.markdown(f'<div class="ix-marker ix-{page}"><svg viewBox="0 0 260 210" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">{motifs[page]}</svg><span>INDUSTRIAL X / 0{list(pages).index(page)}</span></div>',unsafe_allow_html=True)
+    st.markdown("""<style>
+    [data-testid="stMain"]{background:radial-gradient(ellipse at 85% 0%,#39261966,transparent 40%),linear-gradient(90deg,#ffffff05 1px,transparent 1px),linear-gradient(#ffffff05 1px,transparent 1px),#111315;background-size:auto,32px 32px,32px 32px,auto}
+    .module-head{min-height:184px!important;padding:30px 30% 30px 30px!important;border-radius:6px 24px 6px 24px!important;background:linear-gradient(105deg,#33271f,#171c20 70%)!important;border:1px solid #705037!important;border-left:5px solid #ff9d40!important;box-shadow:0 16px 40px #0005!important}
+    .module-head h1{font-size:clamp(24px,3vw,38px)!important;letter-spacing:-1px}.module-code{font-family:monospace!important;color:#ffc07b!important}
+    .ix-marker{height:0;position:relative;pointer-events:none;color:#ffad59;z-index:2}.ix-marker svg{position:absolute;right:22px;bottom:14px;width:25%;height:165px;filter:drop-shadow(0 0 9px #f7943255)}.ix-marker span{position:absolute;right:28px;bottom:8px;font:9px monospace;letter-spacing:2px;color:#c88b51}
+    .work-panel{border-radius:4px 20px 4px 20px!important;border-left:3px solid #e99a52!important;background:linear-gradient(120deg,#302820,#1b2024 75%)!important;box-shadow:0 8px 24px #0003}.work-panel small{font-family:monospace}
+    [data-testid="stMain"] [data-testid="stMetric"]{border-radius:4px 18px 4px 18px!important;background:linear-gradient(135deg,#30271e,#1b2024 65%)!important;box-shadow:0 8px 20px #0004;transition:transform .2s,border-color .2s}
+    [data-testid="stMain"] [data-testid="stMetric"]:hover{transform:translateY(-3px);border-color:#f79432}
+    [data-testid="stMain"] [data-testid="stForm"],[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]{border-radius:5px 20px 5px 20px!important;background:linear-gradient(145deg,#252a2e,#181b1e)!important;box-shadow:0 10px 30px #0003}
+    [data-testid="stMain"] .stButton button,[data-testid="stMain"] .stDownloadButton button{border-radius:4px 12px 4px 12px!important;transition:transform .18s,box-shadow .18s}
+    [data-testid="stMain"] .stButton button:hover{transform:translateY(-2px);box-shadow:0 5px 18px #f7943233}
+    .catalog-art{height:110px!important;background:radial-gradient(ellipse at center,#f7943233,transparent 65%),repeating-linear-gradient(135deg,#252a2e 0 14px,#34393d 14px 15px)!important;font-size:56px!important;text-shadow:0 0 18px #f7943277;border:1px solid #73502e;border-radius:4px 14px 4px 14px!important}
+    [data-testid="stMain"] [data-testid="stChatMessage"]{border-left:3px solid #f79432;border-radius:4px 18px 4px 18px;background:linear-gradient(120deg,#29241f,#1b2024 70%)}
+    [data-testid="stMain"] [data-testid="stExpander"]{border-left:3px solid #a96b35;border-radius:4px 14px 4px 14px}
+    @media(prefers-reduced-motion:no-preference){.ix-marker svg{animation:ixfloat 5s ease-in-out infinite}@keyframes ixfloat{50%{transform:translateY(-5px);opacity:.75}}}
+    @media(max-width:700px){.module-head{padding:20px!important;min-height:120px!important}.ix-marker{display:none}}
+    </style>""",unsafe_allow_html=True)
     st.caption(t('Предварительные оценки. Проверяйте технические листы перед покупкой.','Алдын ала бағалау. Сатып аларда техникалық парақтарды тексеріңіз.'))
     def panel(code, title, desc):
         st.markdown(f'<div class="work-panel"><small>{html.escape(code)}</small><h3>{html.escape(title)}</h3><p>{html.escape(desc)}</p></div>',unsafe_allow_html=True)
