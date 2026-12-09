@@ -93,6 +93,9 @@ except Exception:
     db=load(base64.b64decode(CATALOG_BACKUP))
 catmap={'Штукатурка':'Сылақ','Шпаклёвка':'Тығыздағыш қоспа','Гипсокартон':'Гипсокартон','Плиточный клей':'Тақташа желімі','Грунтовка':'Астар','Гидроизоляция':'Гидрооқшаулау','Герметик':'Герметик'}
 purposemap={'Выравнивание стен':'Қабырғаларды тегістеу','Заделка стыков':'Жіктерді бітеу','Внутренняя отделка':'Ішкі әрлеу','Укладка плитки':'Тақташа төсеу','Подготовка основания':'Негізді дайындау','Защита минеральных оснований':'Минералды негіздерді қорғау','Герметизация и склеивание':'Тығыздау және желімдеу'}
+def fmt(n, decimals=3):
+    return f"{n:,.{decimals}f}".rstrip("0").rstrip(".").replace(",", " ").replace(".", ",") if decimals else f"{n:,.0f}".replace(",", " ")
+
 def unit_label(u):
     return {'kg':t('кг','кг'),'l':t('л','л'),'pcs':t('шт.','дана'),'m2':'м²','m':'м'}.get(u,u)
 def catalog_table(frame):
@@ -185,7 +188,7 @@ if page=='home':
         with cols[i%3]: st.button(icons[p]+' '+pages[p],key='quick_'+p,on_click=go,args=(p,),width='stretch')
 else:
     descriptions={'selection':t('Опишите задачу — получите рекомендации из каталога.','Міндетті сипаттап, каталогтан ұсыныстар алыңыз.'),'compare':t('Сопоставьте материалы по назначению и условиям.','Материалдарды мақсаты мен шарттары бойынша салыстырыңыз.'),'calculator':t('Площадь × расход × запас.','Аудан × шығын × қор.'),'estimate':t('Соберите позиции и рассчитайте общий бюджет.','Материалдар тізімін жасап, жалпы бюджетті есептеңіз.'),'library':t('Каталог строительных материалов.','Құрылыс материалдарының каталогы.'),'assistant':t('Задайте вопрос о строительных материалах.','Құрылыс материалдары туралы сұрақ қойыңыз.'),'history':t('Ваши сохранённые результаты.','Сақталған нәтижелеріңіз.')}
-    st.markdown(f'<div class="module-head"><div class="module-code">METRIA / 0{list(pages).index(page)} / {page.upper()}</div><h1>{icons[page]} {pages[page]}</h1><p>{descriptions[page]}</p></div>',unsafe_allow_html=True)
+    st.markdown(f'<div class="module-head"><div class="module-code">METRIA / 0{list(pages).index(page)} / {pages[page].upper()}</div><h1>{icons[page]} {pages[page]}</h1><p>{descriptions[page]}</p></div>',unsafe_allow_html=True)
     # Industrial X: decorative SVGs are local, no external assets required.
     motifs={
         'selection':'<path d="M30 100 100 60 170 100 100 140Z M30 100v42l70 40 70-40v-42 M100 140v42 M65 80l70 40 M65 120l70-40"/>',
@@ -203,6 +206,7 @@ else:
     .ix-marker{height:0;position:relative;pointer-events:none;color:#ffad59;z-index:2}.ix-marker svg{position:absolute;right:22px;bottom:14px;width:25%;height:165px;filter:drop-shadow(0 0 9px #f7943255)}.ix-marker span{position:absolute;right:28px;bottom:8px;font:9px monospace;letter-spacing:2px;color:#c88b51}
     .work-panel{border-radius:4px 20px 4px 20px!important;border-left:3px solid #e99a52!important;background:linear-gradient(120deg,#302820,#1b2024 75%)!important;box-shadow:0 8px 24px #0003}.work-panel small{font-family:monospace}
     [data-testid="stMain"] [data-testid="stMetric"]{border-radius:4px 18px 4px 18px!important;background:linear-gradient(135deg,#30271e,#1b2024 65%)!important;box-shadow:0 8px 20px #0004;transition:transform .2s,border-color .2s}
+    [data-testid="stMain"] [data-testid="stMetricValue"], [data-testid="stMain"] [data-testid="stMetricValue"] * {white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;min-width:0!important;font-size:clamp(18px,2vw,30px)!important;line-height:1.2!important}
     [data-testid="stMain"] [data-testid="stMetric"]:hover{transform:translateY(-3px);border-color:#f79432}
     [data-testid="stMain"] [data-testid="stForm"],[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"]{border-radius:5px 20px 5px 20px!important;background:linear-gradient(145deg,#252a2e,#181b1e)!important;box-shadow:0 10px 30px #0003}
     [data-testid="stMain"] .stButton button,[data-testid="stMain"] .stDownloadButton button{border-radius:4px 12px 4px 12px!important;transition:transform .18s,box-shadow .18s}
@@ -249,8 +253,8 @@ else:
     elif page=='selection':
         left,right=st.columns([3,2])
         with right:
-            panel('01 / BRIEF',t('Что указать','Не көрсету керек'),t('Опишите работу, основание и влажность.','Жұмысты, негізді және ылғалдылықты сипаттаңыз.'))
-            panel('02 / CATALOG',t('Подбор из каталога','Каталогтан таңдау'),t('ИИ учитывает доступные характеристики и бюджет.','ЖИ қолжетімді сипаттамалар мен бюджетті ескереді.'))
+            panel(t('01 / ЗАДАЧА','01 / МІНДЕТ'),t('Что указать','Не көрсету керек'),t('Опишите работу, основание и влажность.','Жұмысты, негізді және ылғалдылықты сипаттаңыз.'))
+            panel(t('02 / КАТАЛОГ','02 / КАТАЛОГ'),t('Подбор из каталога','Каталогтан таңдау'),t('ИИ учитывает доступные характеристики и бюджет.','ЖИ қолжетімді сипаттамалар мен бюджетті ескереді.'))
         with left, st.form('select'):
             task=st.text_area(t('Задача','Міндет'),height=140)
             x,y=st.columns(2)
@@ -262,8 +266,8 @@ else:
             if task.strip(): ask(f'Task: {task}; area m2: {area or "unknown"}; budget KZT: {budget or "unknown"}; conditions: {conditions or "unknown"}')
             else: st.warning(t('Опишите задачу','Міндетті сипаттаңыз'))
     elif page=='compare':
-        panel('VS / ANALYSIS',t('Сравнительная лаборатория','Салыстыру зертханасы'),t('Выберите материалы для одной задачи.','Бір міндетке арналған материалдарды таңдаңыз.'))
-        labels=(db.brand+' '+db.name).tolist(); selected=st.multiselect(t('Выберите 2–3 материала','2–3 материал таңдаңыз'),labels,max_selections=3)
+        panel(t('СРАВНЕНИЕ','САЛЫСТЫРУ'),t('Сравнительная лаборатория','Салыстыру зертханасы'),t('Выберите материалы для одной задачи.','Бір міндетке арналған материалдарды таңдаңыз.'))
+        labels=(db.brand+' '+db.name).tolist(); selected=st.multiselect(t('Выберите 2–3 материала','2–3 материал таңдаңыз'),labels,max_selections=3,placeholder=t('Выберите материалы','Материалдарды таңдаңыз'))
         if selected:
             cols=st.columns(len(selected))
             for col,name in zip(cols,selected):
@@ -280,7 +284,7 @@ else:
     elif page=='calculator':
         left,right=st.columns([1,1],gap='large')
         with left:
-            panel('INPUT / 01',t('Параметры','Параметрлер'),t('Введите данные материала.','Материал деректерін енгізіңіз.'))
+            panel(t('ВВОД / 01','ЕНГІЗУ / 01'),t('Параметры','Параметрлер'),t('Введите данные материала.','Материал деректерін енгізіңіз.'))
             labels=(db.brand+' '+db.name).tolist()
             material=st.selectbox(t('Материал','Материал'),labels+[t('Другой','Басқа')])
             match=db[(db.brand+' '+db.name)==material]
@@ -292,25 +296,27 @@ else:
             u=r.get('unit','kg'); prefix=page+'_'+material
             a=st.number_input(t('Площадь, м²','Аудан, м²'),min_value=0.0)
             unit=st.selectbox(t('Единица расхода','Шығын бірлігі'),units,format_func=unit_label,index=units.index(u) if u in units else 0,key=prefix+'_unit')
-            rate=st.number_input(t('Расход на м²','м² шығыны'),min_value=0.0,value=num('consumption') if unit==u else 0.0,format='%.3f',key=prefix+unit+'_rate')
-            pack=st.number_input(t('Количество в упаковке','Қаптамадағы мөлшер'),min_value=0.0,value=num('package_size') if unit==u else 0.0,key=prefix+unit+'_pack')
+            rate=st.number_input(t('Расход на м²','м² шығыны')+', '+unit_label(unit)+'/м²',min_value=0.0,value=num('consumption') if unit==u else 0.0,format='%.3f',key=prefix+unit+'_rate')
+            pack=st.number_input(({'kg':t('Вес упаковки, кг','Қаптама салмағы, кг'),'l':t('Объём упаковки, л','Қаптама көлемі, л'),'pcs':t('Количество в упаковке, шт.','Қаптамадағы саны, дана'),'m2':t('Площадь упаковки, м²','Қаптама ауданы, м²'),'m':t('Длина в упаковке, м','Қаптамадағы ұзындық, м')}[unit]),min_value=0.0,value=num('package_size') if unit==u else 0.0,key=prefix+unit+'_pack')
             reserve=st.number_input(t('Запас, %','Қор, %'),min_value=0.0,max_value=100.0)
             price=st.number_input(t('Цена упаковки, ₸','Қаптама бағасы, ₸'),min_value=0.0,value=num('price_kzt') if unit==u else 0.0,key=prefix+unit+'_price')
-            source=st.text_input(t('Источник расхода / цены','Шығын / баға дереккөзі'),value=' | '.join(filter(None,[r.get('source_url',''),r.get('price_source',''),r.get('price_date','')])),key=prefix+'_source')
+            source=st.text_input(t('Справочная ссылка производителя','Өндірушінің анықтамалық сілтемесі'),value=r.get('source_url',''),key=prefix+'_source')
+            st.caption(t('Цена и расход — учебные значения; ссылка не подтверждает эти числа.','Баға мен шығын — оқу мәндері; сілтеме бұл сандарды растамайды.'))
             st.caption(r.get('purpose',''))
             if not num('consumption') or not num('package_size'): st.info(t('Недостающие значения можно ввести вручную по техническому листу.','Жетіспейтін мәндерді техникалық парақ бойынша қолмен енгізіңіз.'))
             st.caption(t('Проверьте условия расхода и фасовку. Цена ориентировочная; поля можно изменить.','Шығын шарттары мен қаптаманы тексеріңіз. Баға шамамен берілген; мәндерді өзгертуге болады.'))
         with right:
-            panel('OUTPUT / 02',t('Результат расчёта','Есеп нәтижесі'),t('Количество, упаковки и стоимость.','Мөлшер, қаптама және құны.'))
+            panel(t('РЕЗУЛЬТАТ / 02','НӘТИЖЕ / 02'),t('Результат расчёта','Есеп нәтижесі'),t('Количество, упаковки и стоимость.','Мөлшер, қаптама және құны.'))
             st.latex(r'Q=S\times q\times(1+r/100)')
             if a>0 and rate>0 and pack>0:
                 qty=a*rate*(1+reserve/100); packs=math.ceil(qty/pack); total=packs*price
-                m1,m2,m3=st.columns(3)
-                m1.metric(t('Количество','Мөлшер'),f'{qty:.3f} {unit}'); m2.metric(t('Упаковки','Қаптама'),packs)
-                m3.metric(t('Стоимость, ₸','Құны, ₸'),f'{total:,.2f}' if price else '—')
+                m1,m2=st.columns(2)
+                m3=st.container()
+                m1.metric(t('Количество','Мөлшер'),f'{fmt(qty)} {unit_label(unit)}'); m2.metric(t('Упаковки','Қаптама'),packs)
+                m3.metric(t('Стоимость, ₸','Құны, ₸'),f'{fmt(total,2)} ₸' if price else '—')
                 st.caption(t('Заполнение закупленных упаковок','Сатып алынған қаптамалардың толуы'))
                 st.progress(min(1.0,qty/(packs*pack)))
-                body=f'{material}\n{a} × {rate} × (1 + {reserve}/100) = {qty:.3f} {unit}\nceil({qty:.3f} / {pack}) = {packs}\n'+(f'{packs} × {price} = {total:.2f} KZT' if price else t('Цена неизвестна','Баға белгісіз'))+'\n'+t('Источник (введён пользователем): ','Дереккөз (пайдаланушы енгізген): ')+source
+                body=f'{material}\n{a} × {rate} × (1 + {reserve}/100) = {fmt(qty)} {unit_label(unit)}\n{t('Округление вверх','Жоғары дөңгелектеу')}: {fmt(qty)} / {fmt(pack)} = {packs}\n'+(f'{packs} × {price} = {fmt(total,2)} ₸' if price else t('Цена неизвестна','Баға белгісіз'))+'\n'+t('Справочная ссылка (не подтверждает учебные числа): ','Анықтамалық сілтеме (оқу сандарын растамайды): ')+source
                 if st.button(t('Сохранить расчёт','Есепті сақтау')): save(pages[page],body)
                 if st.button(t('Добавить в смету','Сметаға қосу'),disabled=price<=0): S.estimate.append(dict(material=material,packs=packs,price=price,total=total)); st.success(t('Добавлено','Қосылды')); st.rerun()
                 if page=='calculator': downloads(body,'calc')
@@ -319,11 +325,15 @@ else:
         st.subheader(t('Бюджет проекта','Жоба бюджеті'))
         budget=st.number_input(t('Плановый бюджет, ₸','Жоспарлы бюджет, ₸'),min_value=0.0,value=float(S.get('project_budget',0.0)),key='budget_editor')
         S.project_budget=budget
+        for i,r in enumerate(S.estimate):
+            r['packs']=S.get(f'est_p_{i}',r['packs'])
+            r['price']=S.get(f'est_c_{i}',r['price'])
+            r['total']=r['packs']*r['price']
         total=sum(r['packs']*r['price'] for r in S.estimate)
         c1,c2,c3=st.columns(3)
-        c1.metric(t('Общая стоимость','Жалпы құны'),f'{total:,.0f} ₸')
+        c1.metric(t('Общая стоимость','Жалпы құны'),f'{fmt(total,2)} ₸')
         c2.metric(t('Позиций','Позициялар'),len(S.estimate))
-        c3.metric(t('Остаток бюджета','Бюджет қалдығы'),f'{budget-total:,.0f} ₸' if budget else '—')
+        c3.metric(t('Остаток бюджета','Бюджет қалдығы'),f'{fmt(budget-total,2)} ₸' if budget else '—')
         if budget: st.progress(min(total/budget,1.0))
         if budget and total>budget: st.warning(t('Бюджет превышен','Бюджеттен асып кетті'))
         if S.estimate:
@@ -335,7 +345,7 @@ else:
                     r['packs']=x.number_input(t('Упаковки','Қаптама'),min_value=1,value=int(r['packs']),key=f'est_p_{i}')
                     r['price']=y.number_input(t('Цена, ₸','Баға, ₸'),min_value=0.0,value=float(r['price']),key=f'est_c_{i}')
                     r['total']=r['packs']*r['price']
-                    z.metric(t('Сумма','Сома'),f"{r['total']:,.0f} ₸")
+                    z.metric(t('Сумма','Сома'),f"{fmt(r['total'],2)} ₸")
                     if st.button(t('Удалить позицию','Позицияны жою'),key=f'est_del_{i}'):
                         S.estimate.pop(i)
                         for k in list(S.keys()):
@@ -357,8 +367,12 @@ else:
         else: st.info(t('Добавьте материалы из калькулятора.','Калькулятордан материалдарды қосыңыз.'))
         st.button(t('＋ Добавить материал','＋ Материал қосу'),on_click=go,args=('calculator',),type='primary')
     elif page=='assistant':
+        if st.button(t('Очистить диалог','Диалогты тазалау'),disabled=not S.chat and page not in S.results):
+            S.chat=[]
+            S.results.pop('assistant',None)
+            st.rerun()
         if not S.chat:
-            panel('AI / ONLINE',t('Материальный интеллект','Материалдар интеллекті'),t('Спросите о выборе, расходе или свойствах материалов.','Материал таңдау, шығын немесе қасиеттер туралы сұраңыз.'))
+            panel(t('ИИ / ОНЛАЙН','ЖИ / ОНЛАЙН'),t('Материальный интеллект','Материалдар интеллекті'),t('Спросите о выборе, расходе или свойствах материалов.','Материал таңдау, шығын немесе қасиеттер туралы сұраңыз.'))
             for col,example in zip(st.columns(3),[t('Штукатурка для ванной','Жуынатын бөлмеге сылақ'),t('Как выбрать плиточный клей?','Тақташа желімін қалай таңдау керек?'),t('Как рассчитать расход?','Шығынды қалай есептеу керек?')]):
                 with col: st.info(example)
         for message in S.chat:
