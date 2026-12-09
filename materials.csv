@@ -1,14 +1,14 @@
 ﻿brand,name,category,purpose,consumption,unit,package_size,price_kzt,source_url,verification_status,price_source,price_date
-Knauf,Rotband,Штукатурка,Выравнивание стен; слой 10 мм,8.5,kg,30,3400,https://knauf.com/ru-KZ/p/produkt/knauf-rotband-10001_0268,verified,https://stroymaterial-almaty.kz/,2026-12-10
-Knauf,Fugen,Шпаклёвка,Заделка стыков ГКЛ,0.25,kg,25,4300,https://knauf.com/ru-KZ/p/produkt/knauf-fugen-20804_0268,verified,https://stroymaterial-almaty.kz/,2026-12-10
-Knauf,ГСП-А,Гипсокартон,"Внутренняя отделка; лист 2500×1200 мм; толщина 12,5 мм",,pcs,1,5200,,pending,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,Rotband,Штукатурка,Выравнивание стен; слой 10 мм,8.5,kg,30,,https://knauf.com/ru-KZ/p/produkt/knauf-rotband-10001_0268,verified,,
+Knauf,Fugen,Шпаклёвка,Заделка стыков ГКЛ,0.25,kg,25,,https://knauf.com/ru-KZ/p/produkt/knauf-fugen-20804_0268,verified,,
+Knauf,ГСП-А,Гипсокартон,"Внутренняя облицовка; лист 2500×1200×12,5 мм; 3 м² на лист; расход листов на м² без раскроя",0.3333333333333333,pcs,1,,https://knauf.com/ru-KZ/p/produkt/gipsovaya-stroitelnaya-plita-obychnaya-gsp-a-12-5-mm-10003_0268,verified,,
 Ceresit,CM 11,Плиточный клей,Укладка плитки,,,,,,pending,,
 Ceresit,CT 17,Грунтовка,Подготовка основания,,,,,,pending,,
-Ceresit,CR 65,Гидроизоляция,Защита минеральных оснований,,,,,,pending,,
-Sika,Sikaflex-11 FC+,Герметик,Герметизация и склеивание,,,,,,pending,,
+Ceresit,CR 65,Гидроизоляция,Защита минеральных оснований,,kg,25,,https://kz.ceresit.com/tovary-onlajn/gidroizolyacionnye-i-samovyravnivayushiesya-smesi.html,pending,,
+Sika,Sikaflex-11 FC+,Герметик,Эластичный герметик и клей; расход зависит от геометрии шва,,l,0.3,,https://kaz.sika.com/dms/getdocument.get/a97fa345-f7f7-3571-a35f-0f40791b5950/Materialy-dlya-ustroistva-polov-i-napolnyh-pokrytii.pdf,verified,,
 Sika,SikaTop Seal-107,Гидроизоляция,Защита минеральных оснований; расход зависит от толщины,,kg,25,,https://kaz.sika.com/ru/stroitelstvo/gidroizoljacija/sikatop-seal-107.html,verified,,
-Knauf,Rotband Pasta Profi,Шпаклёвка,"Финишная отделка; слой 0,3 мм",0.48,kg,5,10500,https://knauf.com/ru-KZ/p/produkt/knauf-rotband-pasta-profi-20929_0268,verified,https://stroymaterial-almaty.kz/,2026-12-10
-Knauf,Бетоконтакт,Грунтовка,Подготовка основания; условия по каталогу,0.35,kg,5,16500,https://knauf.com/api/download-center/v1/assets/8034d4a4-9a32-4430-b69d-9c4bf094bc5b?country=kz&download=true&locale=kk-KZ#page=5,verified,https://stroymaterial-almaty.kz/,2026-12-10
+Knauf,Rotband Pasta Profi,Шпаклёвка,"Финишная отделка; слой 0,3 мм",0.48,kg,5,,https://knauf.com/ru-KZ/p/produkt/knauf-rotband-pasta-profi-20929_0268,verified,,
+Knauf,Бетоконтакт,Грунтовка,Подготовка основания; условия по каталогу,0.35,kg,5,,https://knauf.com/api/download-center/v1/assets/8034d4a4-9a32-4430-b69d-9c4bf094bc5b?country=kz&download=true&locale=kk-KZ#page=5,verified,,
 Knauf,Тифенгрунд,Грунтовка,Подготовка основания; условия по каталогу,0.1,kg,,,https://knauf.com/api/download-center/v1/assets/8034d4a4-9a32-4430-b69d-9c4bf094bc5b?country=kz&download=true&locale=kk-KZ#page=5,verified,,
 Knauf,Грундирмиттель,Грунтовка,Подготовка основания; условия по каталогу,0.1,kg,,,https://knauf.com/api/download-center/v1/assets/8034d4a4-9a32-4430-b69d-9c4bf094bc5b?country=kz&download=true&locale=kk-KZ#page=5,verified,,
 Ceresit,CM 9,Плиточный клей,Керамическая плитка,,kg,25,,https://kz.ceresit.com/tovary-onlajn/plitochnye-klei-i-germetiki.html,verified,,
@@ -22,14 +22,14 @@ Sika,Monoseal-107,Гидроизоляция,Гидроизоляция цеме
 Sika,SealTape S,Гидроизоляция,Герметизация швов,,m,10,,https://kaz.sika.com/ru/stroitelstvo/gidroizoljacija/sika-sealtape-s.html,verified,,
 Sika,SikaTop-109 Elasto,Гидроизоляция,Эластичная гидроизоляция,,kg,28,,https://kaz.sika.com/ru/stroitelstvo/remont-i-zashita-betonnyh-konstrukcij/sikatop-109-elasto.html,verified,,
 Sika,SikaCeram Pro,Плиточный клей,Мозаика и мелкая плитка; расход 2–3 кг/м²,,kg,,,https://kaz.sika.com/dam/dms/kz01/y/PDS-SikaCeram-Pro-KZ.pdf#page=2,verified,,
-Knauf,Сатенгипс,Шпаклёвка,Финишная отделка,,,,,,pending,,
-Knauf,ГСП-H2,Гипсокартон,"Влагостойкая облицовка; лист 2500×1200 мм; толщина 9,5 мм",,pcs,1,3900,,pending,https://stroymaterial-almaty.kz/,2026-12-10
-Knauf,Флэхендихт,Гидроизоляция,Влагозащита,,kg,5,15000,,pending,https://stroymaterial-almaty.kz/,2026-12-10
-Knauf,Унифлот,Шпаклёвка,Заделка стыков,,,,,,pending,,
-Knauf,АкустиKNAUF,Звукоизоляция,Звукоизоляция; толщина 50 мм,,m2,12,15200,,pending,https://stroymaterial-almaty.kz/,2026-12-10
-Knauf,ТеплоKNAUF,Теплоизоляция,Теплоизоляция; толщина 50 мм,,m2,12,15500,,pending,https://stroymaterial-almaty.kz/,2026-12-10
-Ceresit,CE 40,Затирка,Заполнение швов плитки,,,,,,pending,,
-Ceresit,CL 51,Гидроизоляция,Влагозащита,,,,,,pending,,
+Knauf,Сатенгипс,Шпаклёвка,"Финишное шпаклевание слоем 0,2–5 мм; данные техлиста РФ, сверить местную фасовку",,kg,25,,https://www.knauf.ru/upload/iblock/dd1/rntqsn51mzy8giykywrrql41hdbxde8s/12-IL-KNAUF_Satengips-_18_07_2025_-v02-Preview.pdf,pending,,
+Knauf,ГСП-H2,Гипсокартон,"Влажные помещения с вентиляцией и гидроизоляцией; лист 2500×1200×12,5 мм; 3 м² на лист; без раскроя",0.3333333333333333,pcs,1,,https://knauf.com/ru-KZ/p/produkt/gipsovaya-stroitelnaya-plita-vlagostoykaya-gsp-h2-10004_0268,verified,,
+Knauf,Флэхендихт,Гидроизоляция,"Гидроизоляция под плитку; общий расход 0,7–1,0 кг/м² гладкое основание; 0,9–1,4 пористое",,kg,5,15000,https://www.knauf.kz/uploads/documents/2/c4bb33d662ab2de89eaa49c4dab199b3.pdf,verified,https://stroymaterial-almaty.kz/products/knauf-hydro5/,2026-12-10
+Knauf,Унифлот,Шпаклёвка,"Внутренние работы; швы перегородок 0,5 кг/м²; потолков 0,3 кг/м²",0.5,kg,25,,https://knauf.com/ru-KZ/p/produkt/knauf-uniflot-10132_0268,verified,,
+Knauf,АкустиKNAUF,Звукоизоляция,Звукоизоляция; толщина 50 мм,,m2,12,,,pending,,
+Knauf,ТеплоKNAUF,Теплоизоляция,Теплоизоляция; толщина 50 мм,,m2,12,,,pending,,
+Ceresit,CE 40,Затирка,Водостойкая затирка; швы 1–8 мм; расход зависит от размеров плитки и шва,,kg,2,,https://kz.ceresit.com/produkty/plitocnaja-oblicovka/zatirki-dlja-svov/produkty.html/ceresit-ce-40/SAP_0201SGC013M9.html,verified,,
+Ceresit,CL 51,Гидроизоляция,Эластичная гидроизоляция влажных помещений внутри зданий,,kg,5,,https://kz.ceresit.com/produkty/gidroizoljacija/elasticnye-sostavy/produkty.html/ceresit-cl-51/SAP_0201SKC013R0.html,verified,,
 Ceresit,CT 16,Грунтовка,Подготовка основания,,,,,,pending,,
 Ceresit,CM 17,Плиточный клей,Укладка плитки,,,,,,pending,,
 Ceresit,CN 69,Наливной пол,Выравнивание пола,,,,,,pending,,
